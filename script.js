@@ -2,8 +2,8 @@
 // Juniper & Grain reviews: show them (4.03) and post new ones (today).
 
 // Step 1: paste your Project URL and publishable key from Supabase (Connect button).
-const SUPABASE_URL = "PASTE-YOUR-PROJECT-URL-HERE";
-const SUPABASE_KEY = "PASTE-YOUR-PUBLISHABLE-KEY-HERE";
+const SUPABASE_URL = "https://ytkkgmxgrjsgpudtorlg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_eEBv2VnSERVVaotJiZlX4Q_Oq4cf5-F";
 
 
 // ----- Show the reviews (finished in 4.03) -----
@@ -87,6 +87,32 @@ form.addEventListener("submit", async function (event) {
 
 
   // Step 2: put the form values in an object and send it to Supabase.
+const newReview = {
+  name: document.getElementById("review-name").value,
+  menu_item: document.getElementById("review-item").value,
+  rating: Number(document.getElementById("review-rating").value),
+  comment: document.getElementById("review-comment").value
+};
+console.log(newReview);const response = await fetch(SUPABASE_URL + "/rest/v1/reviews", {
+  method: "POST",
+  headers: {
+    apikey: SUPABASE_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify(newReview)
+});
+ 
+console.log("Status " + response.status);
+if (response.ok) {
+  message.textContent = "Thanks! Your review will show after the owner approves it.";
+  form.reset();
+} else {
+  const error = await response.json();
+  console.log(error);
+  message.textContent = "Sorry, your review did not post. Try again.";
+}
+
+
 
 
   // Step 5: unlock the button.
